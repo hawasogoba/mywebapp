@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnicornLux — Location de Licornes pour Événements</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #f2d4e8;
+    --rose-deep: #c9729a;
+    --rose-dark: #7d2c55;
+    --lavande: #e4d8f5;
+    --lavande-deep: #9b7dd4;
+    --lavande-dark: #4a2a87;
+    --or: #f5e6c0;
+    --or-deep: #d4a840;
+    --or-dark: #7a5a10;
+    --blanc: #fdf9f7;
+    --creme: #f7f0eb;
+    --texte: #2a1a2e;
+    --texte-doux: #6b4d6b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--blanc);
+    color: var(--texte);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23c9729a' opacity='0.7'/%3E%3C/svg%3E") 12 12, auto;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253, 249, 247, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 114, 154, 0.15);
+    padding: 1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--rose-dark);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--lavande-deep); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .nav-cta {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rose-dark);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose-deep); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fdf0f8 0%, #f0ebff 40%, #fff5e6 100%);
+  }
+  .hero-bg-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .shape-1 { width: 600px; height: 600px; background: radial-gradient(circle, #e4a8d0, transparent); top: -150px; right: -100px; animation: float1 8s ease-in-out infinite; }
+  .shape-2 { width: 400px; height: 400px; background: radial-gradient(circle, #b89de8, transparent); bottom: -80px; left: -80px; animation: float2 10s ease-in-out infinite; }
+  .shape-3 { width: 250px; height: 250px; background: radial-gradient(circle, #f5d070, transparent); top: 30%; left: 20%; animation: float1 7s ease-in-out infinite 2s; }
+
+  @keyframes float1 { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+  @keyframes float2 { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(20px) rotate(-5deg); } }
+
+  .hero-content { text-align: center; position: relative; z-index: 1; padding: 2rem; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--lavande-deep);
+    background: rgba(155, 125, 212, 0.12);
+    border: 1px solid rgba(155, 125, 212, 0.3);
+    padding: 0.45rem 1.4rem;
+    border-radius: 50px;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--texte);
+    margin-bottom: 0.3rem;
+    animation: fadeInUp 0.8s ease 0.15s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-dark);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.4rem;
+    color: var(--texte-doux);
+    font-weight: 300;
+    font-style: italic;
+    margin: 1.5rem 0 3rem;
+    animation: fadeInUp 0.8s ease 0.3s both;
+    line-height: 1.6;
+  }
+
+  .hero-unicorn {
+    font-size: 6rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease 0.1s both, floatUni 4s ease-in-out infinite 1s;
+  }
+  @keyframes floatUni { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.45s both; }
+  .btn-primary {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rose-dark);
+    color: white;
+    border: none;
+    padding: 1rem 2.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #9b3566; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(125, 44, 85, 0.3); }
+  .btn-secondary {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--lavande-dark);
+    border: 1.5px solid var(--lavande-deep);
+    padding: 1rem 2.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--lavande-deep); color: white; transform: translateY(-2px); }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--texte-doux); opacity: 0.6;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* STRIP */
+  .strip {
+    background: var(--rose-dark);
+    color: rgba(255,255,255,0.9);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .strip-inner span { margin: 0 2.5rem; opacity: 0.7; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION LAYOUT */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--lavande-deep);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--texte);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose-deep); }
+
+  /* SERVICES */
+  #services { background: var(--creme); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 4rem auto 0;
+  }
+  .service-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(201, 114, 154, 0.12);
+    transition: transform 0.35s, box-shadow 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--rose-deep), var(--lavande-deep));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(125, 44, 85, 0.12); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--texte);
+    margin-bottom: 0.8rem;
+  }
+  .service-card p {
+    font-size: 1.05rem;
+    color: var(--texte-doux);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.3rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    background: var(--rose);
+    color: var(--rose-dark);
+  }
+
+  /* LICORNES CATALOGUE */
+  #catalogue { max-width: 1300px; margin: 0 auto; padding: 7rem 3rem; }
+  .catalogue-header { text-align: center; margin-bottom: 4rem; }
+  .licornes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+  }
+  .licorne-card {
+    border-radius: 28px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid rgba(201, 114, 154, 0.1);
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .licorne-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 25px 60px rgba(100, 40, 100, 0.13); }
+  .licorne-visual {
+    height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .licorne-visual .sparkles {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: sparkle-anim 3s ease-in-out infinite;
+    opacity: 0.6;
+  }
+  @keyframes sparkle-anim { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 0.9; transform: scale(1.2); } }
+
+  .lc-rose { background: linear-gradient(145deg, #ffe0f0, #f8ccec); }
+  .lc-lavande { background: linear-gradient(145deg, #e8e0ff, #ddd0f8); }
+  .lc-or { background: linear-gradient(145deg, #fff4d0, #fae8b0); }
+  .lc-arc { background: linear-gradient(145deg, #e0f0ff, #f0e8ff, #ffe8f0); }
+
+  .licorne-info { padding: 1.8rem; }
+  .licorne-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .licorne-desc {
+    font-size: 1rem;
+    color: var(--texte-doux);
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .licorne-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
+  .licorne-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--rose-dark);
+  }
+  .licorne-price small {
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .btn-reserver {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--lavande-dark);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-reserver:hover { background: var(--lavande-deep); transform: scale(1.04); }
+  .licorne-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .badge {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+  }
+  .badge-rose { background: var(--rose); color: var(--rose-dark); }
+  .badge-lav { background: var(--lavande); color: var(--lavande-dark); }
+  .badge-or { background: var(--or); color: var(--or-dark); }
+
+  /* COMMENT ÇA MARCHE */
+  #comment { background: var(--texte); color: white; }
+  #comment .section-label { color: var(--lavande-deep); }
+  #comment .section-title { color: white; }
+  #comment .section-title em { color: var(--rose); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem;
+    max-width: 1000px;
+    margin: 4rem auto 0;
+    position: relative;
+  }
+  .step-card {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 0.5rem; left: 50%;
+    transform: translateX(-50%);
+  }
+  .step-icon { font-size: 2.4rem; margin-bottom: 1rem; display: block; position: relative; z-index: 1; }
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: white;
+    margin-bottom: 0.6rem;
+    position: relative; z-index: 1;
+  }
+  .step-card p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  /* TESTIMONIALS */
+  #temoignages { background: var(--creme); }
+  .temoignages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 4rem auto 0;
+  }
+  .temoignage-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(201, 114, 154, 0.1);
+    position: relative;
+  }
+  .temoignage-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--rose);
+    position: absolute;
+    top: -0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .temoignage-card p {
+    font-size: 1.05rem;
+    color: var(--texte);
+    line-height: 1.75;
+    font-style: italic;
+    margin-top: 1.5rem;
+    font-weight: 300;
+  }
+  .temoignage-auteur {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-top: 1.5rem; padding-top: 1rem;
+    border-top: 1px solid var(--rose);
+  }
+  .auteur-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    background: var(--lavande);
+  }
+  .auteur-nom {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte);
+  }
+  .auteur-event {
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+    font-weight: 300;
+  }
+  .stars { color: var(--or-deep); font-size: 0.9rem; }
+
+  /* FAQ */
+  #faq { max-width: 780px; margin: 0 auto; padding: 7rem 3rem; }
+  .faq-header { text-align: center; margin-bottom: 3.5rem; }
+  .faq-item {
+    border-bottom: 1px solid rgba(201, 114, 154, 0.2);
+    padding: 1.4rem 0;
+  }
+  .faq-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--texte);
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--rose-deep); }
+  .faq-question .faq-icon { font-size: 1.2rem; transition: transform 0.3s; color: var(--rose-deep); flex-shrink: 0; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; padding-top: 1rem; }
+  .faq-answer p {
+    font-size: 1.05rem;
+    color: var(--texte-doux);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* CONTACT/RÉSERVATION */
+  #reservation {
+    background: linear-gradient(135deg, #f5eaf8, #ece6ff, #fff5e8);
+    text-align: center;
+  }
+  .reservation-box {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.5rem 0 1rem; text-align: left; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field.full { grid-column: 1/-1; }
+  .form-field label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    border: 1.5px solid rgba(155, 125, 212, 0.25);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--texte);
+    background: white;
+    transition: border-color 0.3s;
+    outline: none;
+    width: 100%;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: var(--lavande-deep); }
+  .form-field textarea { resize: none; height: 100px; }
+  .form-submit {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--rose-dark);
+    color: white;
+    border: none;
+    padding: 1.1rem 3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: #9b3566; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(125, 44, 85, 0.25); }
+
+  /* FOOTER */
+  footer {
+    background: var(--texte);
+    color: rgba(255,255,255,0.6);
+    padding: 4rem 3rem 2.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .logo { color: white; margin-bottom: 1rem; display: block; }
+  .footer-brand p { font-size: 0.95rem; line-height: 1.8; font-weight: 300; font-style: italic; }
+  .footer-col h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--rose); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 2rem auto 0;
+    font-size: 0.85rem; font-weight: 300;
+  }
+  .footer-bottom a { color: var(--rose); text-decoration: none; }
+
+  /* CONFETTI burst on click */
+  .confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 3px;
+    animation: confetti-fall 1.2s ease-out forwards;
+  }
+  @keyframes confetti-fall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(180px) rotate(540deg) scale(0.3); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section, #catalogue, #faq { padding: 5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Unicorn<span>Lux</span> ✦</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#catalogue">Nos Licornes</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">✦ Magie garantie depuis 2019 ✦</span>
+    <span class="hero-unicorn">🦄</span>
+    <h1>La magie à portée<em>de vos événements</em></h1>
+    <p class="hero-sub">Location de licornes authentiques pour mariages, baptêmes & fêtes d'exception<br>Partout en France · Livraison & installation incluses</p>
+    <div class="hero-ctas">
+      <a href="#catalogue" class="btn-primary">Découvrir nos licornes</a>
+      <a href="#reservation" class="btn-secondary">Demander un devis</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Découvrir</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-inner">
+    ✦ Mariages fééeriques &nbsp;&nbsp; ✦ Baptêmes enchantés &nbsp;&nbsp; ✦ Anniversaires magiques &nbsp;&nbsp; ✦ Baby shower &nbsp;&nbsp; ✦ Gender reveal &nbsp;&nbsp; ✦ Galas & soirées &nbsp;&nbsp; ✦ Evénements corporate &nbsp;&nbsp;
+    ✦ Mariages féeriques &nbsp;&nbsp; ✦ Baptêmes enchantés &nbsp;&nbsp; ✦ Anniversaires magiques &nbsp;&nbsp; ✦ Baby shower &nbsp;&nbsp; ✦ Gender reveal &nbsp;&nbsp; ✦ Galas & soirées &nbsp;&nbsp; ✦ Evénements corporate &nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label">Nos prestations</p>
+    <h2 class="section-title">Pour chaque moment<br><em>une magie sur-mesure</em></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">💒</span>
+        <h3>Mariage</h3>
+        <p>Offrez à votre jour J une touche féerique inoubliable. Nos licornes habillées en blanc et doré créent une atmosphère de conte de fées pour vos cérémonies et réceptions.</p>
+        <span class="service-tag">✦ Cérémonie & Réception</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🕊️</span>
+        <h3>Baptême</h3>
+        <p>Célébrez ce moment sacré avec douceur et enchantement. Nos licornes en pastel illuminent les allées et créent de tendres souvenirs pour toute la famille.</p>
+        <span class="service-tag">✦ Décor & Animation</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎉</span>
+        <h3>Anniversaire & Fête</h3>
+        <p>Petits et grands s'émerveilleront ! Nos licornes colorées et scintillantes transforment n'importe quelle salle en royaume enchanté pour un anniversaire hors du commun.</p>
+        <span class="service-tag">✦ Tout Âge</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👶</span>
+        <h3>Baby Shower & Gender Reveal</h3>
+        <p>Accueillez le nouveau venu dans la magie. Licornes roses ou bleues, confettis arc-en-ciel, nos formules gender reveal sont à couper le souffle.</p>
+        <span class="service-tag">✦ Rose & Bleu</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🥂</span>
+        <h3>Gala & Soirée d'entreprise</h3>
+        <p>Surprenez vos collaborateurs et clients avec une expérience luxueuse et décalée. Nos licornes premium habillées sur mesure aux couleurs de votre marque.</p>
+        <span class="service-tag">✦ Premium & Corporate</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">✨</span>
+        <h3>Formule Sur-Mesure</h3>
+        <p>Vous avez un projet unique ? Notre équipe de licornologues experts conçoit l'installation parfaite selon vos envies, votre lieu et votre budget.</p>
+        <span class="service-tag">✦ Projet Unique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue" style="padding-top:7rem;padding-bottom:7rem;">
+  <div class="catalogue-header">
+    <p class="section-label">Notre Collection</p>
+    <h2 class="section-title">Rencontrez nos<br><em>licornes d'exception</em></h2>
+    <p style="font-size:1.1rem;color:var(--texte-doux);font-weight:300;font-style:italic;max-width:500px;margin:0 auto;">Chaque licorne est unique, choisie avec soin, préparée et livrée par notre équipe magique.</p>
+  </div>
+  <div class="licornes-grid" style="max-width:1200px;margin:0 auto;">
+
+    <div class="licorne-card">
+      <div class="licorne-visual lc-rose">
+        <div class="sparkles">
+          <span class="sparkle" style="top:15%;left:10%;animation-delay:0s;">✦</span>
+          <span class="sparkle" style="top:60%;right:12%;animation-delay:0.8s;">✦</span>
+          <span class="sparkle" style="top:30%;right:25%;animation-delay:1.5s;">✧</span>
+        </div>
+        🦄
+      </div>
+      <div class="licorne-info">
+        <div class="licorne-badges">
+          <span class="badge badge-rose">Mariage</span>
+          <span class="badge badge-lav">Bestseller</span>
+        </div>
+        <h3>Séraphine la Romantique</h3>
+        <p class="licorne-desc">Crinière en roses séchées, robe en dentelle ivoire, corne nacrée. L'élégance absolue pour un mariage de rêve.</p>
+        <div class="licorne-meta">
+          <div class="licorne-price">490€ <small>/ événement</small></div>
+          <button class="btn-reserver" onclick="spawnConfetti(event); document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="licorne-card">
+      <div class="licorne-visual lc-lavande">
+        <div class="sparkles">
+          <span class="sparkle" style="top:20%;left:18%;animation-delay:0.3s;">✦</span>
+          <span class="sparkle" style="top:55%;right:15%;animation-delay:1.1s;">✧</span>
+          <span class="sparkle" style="top:75%;left:30%;animation-delay:0.6s;">✦</span>
+        </div>
+        🦄
+      </div>
+      <div class="licorne-info">
+        <div class="licorne-badges">
+          <span class="badge badge-lav">Baptême</span>
+          <span class="badge badge-or">Nouveau !</span>
+        </div>
+        <h3>Céleste la Douce</h3>
+        <p class="licorne-desc">Parée de reflets lavande et d'étoiles en strass, Céleste apporte tendresse et sérénité à votre cérémonie de baptême.</p>
+        <div class="licorne-meta">
+          <div class="licorne-price">390€ <small>/ événement</small></div>
+          <button class="btn-reserver" onclick="spawnConfetti(event); document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="licorne-card">
+      <div class="licorne-visual lc-arc">
+        <div class="sparkles">
+          <span class="sparkle" style="top:10%;right:10%;animation-delay:0.4s;">✦</span>
+          <span class="sparkle" style="top:70%;left:10%;animation-delay:1.2s;">✧</span>
+          <span class="sparkle" style="top:40%;left:40%;animation-delay:2s;">✦</span>
+        </div>
+        🦄
+      </div>
+      <div class="licorne-info">
+        <div class="licorne-badges">
+          <span class="badge badge-rose">Fête</span>
+          <span class="badge badge-lav">Enfants</span>
+        </div>
+        <h3>Arc-en-Ciel la Joyeuse</h3>
+        <p class="licorne-desc">Explosion de couleurs et de paillettes ! La préférée des enfants pour un anniversaire magique et plein de surprises.</p>
+        <div class="licorne-meta">
+          <div class="licorne-price">320€ <small>/ événement</small></div>
+          <button class="btn-reserver" onclick="spawnConfetti(event); document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="licorne-card">
+      <div class="licorne-visual lc-or">
+        <div class="sparkles">
+          <span class="sparkle" style="top:25%;left:20%;animation-delay:0.7s;">✦</span>
+          <span class="sparkle" style="top:65%;right:18%;animation-delay:1.4s;">✧</span>
+          <span class="sparkle" style="top:15%;right:30%;animation-delay:0.2s;">✦</span>
+        </div>
+        🦄
+      </div>
+      <div class="licorne-info">
+        <div class="licorne-badges">
+          <span class="badge badge-or">Gala</span>
+          <span class="badge badge-rose">Prestige</span>
+        </div>
+        <h3>Aurore la Dorée</h3>
+        <p class="licorne-desc">Parée d'or et de cristaux Swarovski, Aurore est la pièce maîtresse de vos galas et soirées d'exception les plus luxueuses.</p>
+        <div class="licorne-meta">
+          <div class="licorne-price">750€ <small>/ événement</small></div>
+          <button class="btn-reserver" onclick="spawnConfetti(event); document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="licorne-card">
+      <div class="licorne-visual lc-lavande">
+        <div class="sparkles">
+          <span class="sparkle" style="top:18%;left:25%;animation-delay:0.9s;">✦</span>
+          <span class="sparkle" style="top:60%;right:20%;animation-delay:1.7s;">✧</span>
+        </div>
+        🦄
+      </div>
+      <div class="licorne-info">
+        <div class="licorne-badges">
+          <span class="badge badge-rose">Baby Shower</span>
+        </div>
+        <h3>Luna & Nova — Le Duo</h3>
+        <p class="licorne-desc">Nos deux sœurs licornes, l'une rose et l'une bleue, parfaites pour vos gender reveal et baby showers plein de surprises.</p>
+        <div class="licorne-meta">
+          <div class="licorne-price">560€ <small>/ événement (duo)</small></div>
+          <button class="btn-reserver" onclick="spawnConfetti(event); document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="licorne-card" style="border: 1.5px dashed rgba(155,125,212,0.4); display:flex;align-items:center;justify-content:center;min-height:400px;flex-direction:column;gap:1rem;text-align:center;padding:2rem;">
+      <span style="font-size:3.5rem;">🌟</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--texte);">Votre licorne<br>sur-mesure</h3>
+      <p style="font-size:1rem;color:var(--texte-doux);font-weight:300;font-style:italic;line-height:1.7;">Couleurs, accessoires, tenue… Nous créons la licorne parfaite pour votre événement unique.</p>
+      <button class="btn-reserver" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Nous contacter ✦</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section id="comment">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <p class="section-label">Le processus</p>
+    <h2 class="section-title">Comment ça<br><em>fonctionne</em></h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <span class="step-icon">📋</span>
+        <h3>Demande de devis</h3>
+        <p>Remplissez notre formulaire en ligne avec la date, le lieu et votre vision de l'événement.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <span class="step-icon">✨</span>
+        <h3>Consultation magique</h3>
+        <p>Un licornologue expert vous rappelle sous 24h pour affiner votre projet et choisir la licorne parfaite.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <span class="step-icon">🎀</span>
+        <h3>Préparation sur-mesure</h3>
+        <p>Votre licorne est préparée, habillée et décorée selon vos couleurs et votre thème d'événement.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <span class="step-icon">🚐</span>
+        <h3>Livraison & installation</h3>
+        <p>Notre équipe arrive 2h avant votre événement pour installer et positionner la licorne à l'endroit idéal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section id="temoignages">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Ils nous font confiance</p>
+    <h2 class="section-title">Des moments<br><em>inoubliables</em></h2>
+    <div class="temoignages-grid">
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>Séraphine était absolument magnifique lors de notre mariage en Provence. Les photos sont à couper le souffle ! Tous nos invités n'en revenaient pas. Merci UnicornLux pour cette magie.</p>
+        <div class="temoignage-auteur">
+          <div class="auteur-avatar">💍</div>
+          <div>
+            <div class="auteur-nom">Camille & Théo D.</div>
+            <div class="auteur-event">Mariage — Domaine des Pins, Aix-en-Provence</div>
+          </div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>Pour le baptême de notre petite Rose, nous voulions quelque chose de doux et de précieux. Céleste était exactement ça — les larmes de bonheur étaient au rendez-vous. Service impeccable.</p>
+        <div class="temoignage-auteur">
+          <div class="auteur-avatar">🕊️</div>
+          <div>
+            <div class="auteur-nom">Marie-Sophie L.</div>
+            <div class="auteur-event">Baptême — Église Saint-Martin, Lyon</div>
+          </div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>Arc-en-Ciel a rendu l'anniversaire de ma fille totalement magique ! Les enfants voulaient tous faire des photos avec elle. L'équipe UnicornLux est professionnelle et adorable. On recommande !</p>
+        <div class="temoignage-auteur">
+          <div class="auteur-avatar">🎈</div>
+          <div>
+            <div class="auteur-nom">Nathalie F.</div>
+            <div class="auteur-event">Anniversaire 5 ans — Paris 16e</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <p style="font-family:'Josefin Sans',sans-serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--texte-doux);">+ DE 1 200 ÉVÉNEMENTS ENCHANTÉS &nbsp; ✦ &nbsp; 4,9/5 DE SATISFACTION</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-header">
+    <p class="section-label">Questions fréquentes</p>
+    <h2 class="section-title">Tout ce que<br><em>vous voulez savoir</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Vos licornes sont-elles de vraies licornes ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Naturellement ! Chaque licorne est authentiquement magique, issue des meilleurs élevages féeriques d'Europe. Elles sont bien réelles — et si certains en doutent encore, c'est qu'ils ne les ont pas encore rencontrées. 🦄</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Dans quelles régions intervenez-vous ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Nous intervenons partout en France métropolitaine. La livraison est incluse dans un rayon de 100 km autour de Paris, Lyon, Marseille, Bordeaux et Nantes. Au-delà, des frais de déplacement s'appliquent selon le devis.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Combien de temps à l'avance dois-je réserver ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Nous recommandons de réserver au minimum 3 à 4 semaines à l'avance pour garantir la disponibilité de la licorne de votre choix. Pour les mariages en haute saison (mai–septembre), anticipez 2 à 3 mois.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Les licornes conviennent-elles aux espaces intérieurs ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Absolument. Nos licornes s'adaptent aux intérieurs (châteaux, salles de réception, espaces événementiels) comme aux extérieurs (jardins, parcs, bord de mer). Notre équipe prend les mesures en amont pour s'assurer que l'installation est parfaite.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Puis-je personnaliser la décoration ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Oui ! Nous proposons des options de personnalisation : couleurs de la crinière, fleurs, rubans, strass, monogramme sur la couverture, éclairage LED, photobooth intégré… Tout est possible avec notre formule sur-mesure.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Que se passe-t-il en cas d'annulation ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Annulation gratuite jusqu'à 30 jours avant l'événement. Entre 30 et 15 jours, 50% de l'acompte est retenu. En deçà de 15 jours, l'acompte est non remboursable. En cas de force majeure, un report sans frais est toujours possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="reservation-box">
+    <p class="section-label" style="text-align:center;">Votre événement</p>
+    <h2 class="section-title" style="text-align:center;">Demandez votre<br><em>devis magique</em></h2>
+    <p style="font-size:1.1rem;color:var(--texte-doux);font-weight:300;font-style:italic;text-align:center;">Réponse sous 24h par un licornologue expert ✦</p>
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Prénom</label>
+        <input type="text" placeholder="Sophie">
+      </div>
+      <div class="form-field">
+        <label>Nom</label>
+        <input type="text" placeholder="Dupont">
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="sophie@email.com">
+      </div>
+      <div class="form-field">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="06 12 34 56 78">
+      </div>
+      <div class="form-field">
+        <label>Type d'événement</label>
+        <select>
+          <option value="">Choisir...</option>
+          <option>Mariage</option>
+          <option>Baptême</option>
+          <option>Anniversaire</option>
+          <option>Baby Shower / Gender Reveal</option>
+          <option>Gala / Soirée d'entreprise</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Date souhaitée</label>
+        <input type="date">
+      </div>
+      <div class="form-field">
+        <label>Ville / Lieu</label>
+        <input type="text" placeholder="Paris, salle des fêtes...">
+      </div>
+      <div class="form-field">
+        <label>Budget estimé</label>
+        <select>
+          <option value="">Choisir...</option>
+          <option>Moins de 400€</option>
+          <option>400€ – 600€</option>
+          <option>600€ – 1000€</option>
+          <option>1000€ et plus</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label>Votre projet en quelques mots</label>
+        <textarea placeholder="Décrivez votre rêve, vos couleurs, vos envies..."></textarea>
+      </div>
+    </div>
+    <button class="form-submit" onclick="submitForm(this)">Envoyer ma demande ✦</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">UnicornLux ✦</span>
+      <p>Depuis 2019, nous saupoudrons de magie les plus beaux événements de France. Chaque licorne est une promesse d'émerveillement.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Mariage</a></li>
+        <li><a href="#">Baptême</a></li>
+        <li><a href="#">Anniversaire</a></li>
+        <li><a href="#">Baby Shower</a></li>
+        <li><a href="#">Corporate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>À propos</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">L'équipe</a></li>
+        <li><a href="#">Blog magique</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Partenaires</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+33180006699">01 80 00 66 99</a></li>
+        <li><a href="mailto:bonjour@unicornlux.fr">bonjour@unicornlux.fr</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 UnicornLux — Tous droits réservés</span>
+    <span><a href="#">CGV</a> · <a href="#">Mentions légales</a> · <a href="#">Cookies</a></span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+function spawnConfetti(e) {
+  const colors = ['#f2d4e8','#c9729a','#e4d8f5','#9b7dd4','#f5e6c0','#d4a840','#ff9ecd','#a78bfa'];
+  const x = e.clientX, y = e.clientY;
+  for (let i = 0; i < 22; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const size = 6 + Math.random() * 7;
+    piece.style.cssText = `
+      left:${x + (Math.random()-0.5)*80}px;
+      top:${y + (Math.random()-0.5)*40}px;
+      width:${size}px; height:${size * (0.4+Math.random()*1.2)}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      transform:rotate(${Math.random()*360}deg);
+      animation-duration:${0.9+Math.random()*0.6}s;
+      animation-delay:${Math.random()*0.15}s;
+    `;
+    document.body.appendChild(piece);
+    piece.addEventListener('animationend', () => piece.remove());
+  }
+}
+
+function submitForm(btn) {
+  btn.textContent = '✓ Demande envoyée ! On vous contacte bientôt ✦';
+  btn.style.background = '#4a7c59';
+  btn.disabled = true;
+  spawnConfetti({clientX: window.innerWidth/2, clientY: window.innerHeight/2});
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .licorne-card, .temoignage-card, .step-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
